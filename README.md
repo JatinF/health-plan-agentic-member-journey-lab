@@ -66,7 +66,7 @@ A billing review is two transitions. `request` stores `pending_approval` and the
 Python 3.12. From this directory:
 
 ```powershell
-& "C:\Users\Jatin\AppData\Local\Programs\Python\Python312\python.exe" -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe -m membercare.evals
