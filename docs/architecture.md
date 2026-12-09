@@ -4,40 +4,9 @@ The full blueprint names PostgreSQL, pgvector, Keycloak, React, Synthea, OpenTel
 
 The lab is a local synthetic member portal. It does not connect to a payer, a clearinghouse, or a patient system.
 
-```mermaid
----
-config:
-  look: handDrawn
-  theme: neutral
----
-flowchart TB
-  memberNode[Member]
-  reviewerNode[Human reviewer]
-  portalNode[FastAPI portal 8765]
+![Member journeys: member and reviewer, the FastAPI portal, the LangGraph workflow, the four MCP servers, and the blueprint parts beyond this local subset.](diagrams/sketch-architecture.svg)
 
-  subgraph localBand[LOCAL measured]
-    flowNode[LangGraph workflow]
-    planNode[Plan guide MCP]
-    fhirNode[FHIR MCP]
-    providerNode[Provider MCP]
-    caseNode[Case MCP SQLite]
-  end
-
-  subgraph laterBand[Blueprint not-run]
-    pgNode[PostgreSQL pgvector]
-    keyNode[Keycloak]
-    k8sNode[Kubernetes]
-  end
-
-  memberNode --> portalNode --> flowNode
-  reviewerNode --> portalNode
-  flowNode --> planNode
-  flowNode --> fhirNode
-  flowNode --> providerNode
-  flowNode --> caseNode
-  caseNode -->|pending_approval| reviewerNode
-  laterBand -.->|not this host| portalNode
-```
+![The LangGraph workflow: route to benefits, claims, care, clarify or action; billing reviews wait at approve_gate; every path ends in compose.](diagrams/sketch-graph.svg)
 
 ## What each part does
 

@@ -22,40 +22,9 @@ The $85 question is answered as $75 plus $10 because those are the record amount
 
 ## Architecture
 
-```mermaid
----
-config:
-  look: handDrawn
-  theme: neutral
----
-flowchart TB
-  memberNode[Member]
-  reviewerNode[Human reviewer]
-  portalNode[FastAPI portal 8765]
+![Member journeys: member and reviewer, the FastAPI portal, the LangGraph workflow, the four MCP servers, and the blueprint parts beyond this local subset.](docs/diagrams/sketch-architecture.svg)
 
-  subgraph localBand[LOCAL measured]
-    flowNode[LangGraph workflow]
-    planNode[Plan guide MCP]
-    fhirNode[FHIR MCP]
-    providerNode[Provider MCP]
-    caseNode[Case MCP SQLite]
-  end
-
-  subgraph laterBand[Blueprint not-run]
-    pgNode[PostgreSQL pgvector]
-    keyNode[Keycloak]
-    k8sNode[Kubernetes]
-  end
-
-  memberNode --> portalNode --> flowNode
-  reviewerNode --> portalNode
-  flowNode --> planNode
-  flowNode --> fhirNode
-  flowNode --> providerNode
-  flowNode --> caseNode
-  caseNode -->|pending_approval| reviewerNode
-  laterBand -.->|not this host| portalNode
-```
+![The LangGraph workflow: route to benefits, claims, care, clarify or action; billing reviews wait at approve_gate; every path ends in compose.](docs/diagrams/sketch-graph.svg)
 
 LangGraph routes each question to a specialist node. The nodes call MCP tools. FHIR resources are R4-shaped JSON in the tenant bundle, including `ExplanationOfBenefit` adjudication and CARIN coinsurance codes. Retrieval is lexical and returns the plan section id with the text. Citations in the answer are those section ids and the resource ids the numbers came from.
 
